@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shobhana Kirti — Performance Marketer & Growth Strategist</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #F7F3EE;
+    --cream-dark: #EDE8E0;
+    --ink: #1A1714;
+    --ink-light: #4A453E;
+    --accent: #8B5E3C;
+    --accent-light: #C49A72;
+    --border: rgba(26,23,20,0.12);
+    --white: #FFFFFF;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Geist', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5vw;
+    height: 68px;
+    background: rgba(247,243,238,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1.25rem; font-weight: 500; letter-spacing: 0.04em;
+    color: var(--ink); text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--ink-light); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-cta {
+    background: var(--ink); color: var(--cream) !important;
+    padding: 0.55rem 1.4rem; border-radius: 2px;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--accent) !important; color: var(--cream) !important; }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 68px 5vw 0;
+    gap: 4rem;
+  }
+  .hero-left { padding-top: 4rem; }
+  .hero-tag {
+    display: inline-block;
+    font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--accent); border: 1px solid var(--accent-light);
+    padding: 0.35rem 1rem; border-radius: 100px; margin-bottom: 2rem;
+  }
+  .hero-name {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(3.5rem, 6vw, 6rem);
+    font-weight: 300; line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+  }
+  .hero-name em { font-style: italic; color: var(--accent); }
+  .hero-desc {
+    font-size: 1.05rem; font-weight: 300; line-height: 1.75;
+    color: var(--ink-light); max-width: 440px; margin-bottom: 2.5rem;
+  }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--ink); color: var(--cream);
+    padding: 0.85rem 2rem; font-size: 0.82rem; letter-spacing: 0.08em;
+    text-transform: uppercase; text-decoration: none; border-radius: 2px;
+    transition: background 0.2s, transform 0.2s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--accent); transform: translateY(-1px); }
+  .btn-outline {
+    border: 1.5px solid var(--ink); color: var(--ink);
+    padding: 0.85rem 2rem; font-size: 0.82rem; letter-spacing: 0.08em;
+    text-transform: uppercase; text-decoration: none; border-radius: 2px;
+    transition: all 0.2s; display: inline-block;
+  }
+  .btn-outline:hover { background: var(--ink); color: var(--cream); }
+
+  .hero-right {
+    display: flex; flex-direction: column;
+    align-items: flex-end; justify-content: center;
+    padding-top: 6rem; gap: 1.5rem;
+  }
+  .hero-photo-wrap {
+    position: relative;
+    width: min(380px, 40vw);
+  }
+  .hero-photo-wrap::before {
+    content: '';
+    position: absolute; inset: -12px -12px 12px 12px;
+    border: 1.5px solid var(--accent-light);
+    border-radius: 4px; z-index: 0;
+  }
+  .hero-photo {
+    width: 100%; aspect-ratio: 4/5; object-fit: cover; object-position: center top;
+    border-radius: 4px; position: relative; z-index: 1;
+  }
+  .hero-stats {
+    display: flex; gap: 2rem;
+    background: var(--white);
+    border: 1px solid var(--border);
+    padding: 1.25rem 1.75rem;
+    border-radius: 4px;
+    width: min(380px, 40vw);
+  }
+  .hero-stat { text-align: center; flex: 1; }
+  .hero-stat-num {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1.75rem; font-weight: 600; color: var(--accent);
+    display: block; line-height: 1;
+  }
+  .hero-stat-label {
+    font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--ink-light); margin-top: 0.3rem; display: block;
+  }
+
+  /* ─── SECTIONS SHARED ─── */
+  section { padding: 7rem 5vw; }
+  .section-tag {
+    font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 1rem; display: block;
+  }
+  .section-title {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 400; line-height: 1.15;
+    margin-bottom: 1.5rem;
+  }
+  .section-body {
+    font-size: 1rem; line-height: 1.8; color: var(--ink-light);
+    max-width: 560px;
+  }
+  hr.divider {
+    border: none; border-top: 1px solid var(--border);
+    margin: 0 5vw;
+  }
+
+  /* ─── ABOUT ─── */
+  #about { background: var(--white); }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 5rem; align-items: start; margin-top: 3.5rem;
+  }
+  .about-text p { margin-bottom: 1.2rem; font-size: 1rem; line-height: 1.8; color: var(--ink-light); }
+  .about-right {}
+  .exp-item {
+    display: flex; gap: 1.5rem; padding: 1.5rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .exp-year {
+    font-size: 0.72rem; letter-spacing: 0.1em; color: var(--accent);
+    text-transform: uppercase; min-width: 80px; padding-top: 0.2rem;
+  }
+  .exp-content h4 {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1.1rem; font-weight: 500; margin-bottom: 0.3rem;
+  }
+  .exp-content p { font-size: 0.88rem; color: var(--ink-light); line-height: 1.6; }
+
+  /* ─── SERVICES ─── */
+  #services { background: var(--cream); }
+  .services-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px; margin-top: 3.5rem;
+    border: 1.5px solid var(--border);
+  }
+  .service-card {
+    background: var(--white); padding: 2.5rem 2rem;
+    border: 1.5px solid var(--border);
+    transition: background 0.25s, transform 0.25s;
+    cursor: default;
+  }
+  .service-card:hover { background: var(--ink); }
+  .service-card:hover .svc-num,
+  .service-card:hover .svc-title,
+  .service-card:hover .svc-body { color: var(--cream) !important; }
+  .svc-num {
+    font-family: 'Instrument Serif', serif;
+    font-size: 2.5rem; font-weight: 300; color: var(--cream-dark);
+    display: block; margin-bottom: 1.5rem; line-height: 1;
+    transition: color 0.25s;
+  }
+  .svc-title {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1.25rem; font-weight: 500; margin-bottom: 0.75rem;
+    transition: color 0.25s;
+  }
+  .svc-body { font-size: 0.88rem; line-height: 1.7; color: var(--ink-light); transition: color 0.25s; }
+
+  /* ─── BRANDS ─── */
+  #brands { background: var(--cream-dark); padding: 5rem 5vw; }
+  .brands-title {
+    font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--ink-light); text-align: center; margin-bottom: 2.5rem;
+  }
+  .brands-track-wrap { overflow: hidden; }
+  .brands-track {
+    display: flex; gap: 3rem; align-items: center;
+    animation: marquee 30s linear infinite;
+    width: max-content;
+  }
+  .brands-track:hover { animation-play-state: paused; }
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .brand-pill {
+    background: var(--white); border: 1px solid var(--border);
+    padding: 0.6rem 1.5rem; border-radius: 100px; white-space: nowrap;
+    font-size: 0.82rem; font-weight: 500; letter-spacing: 0.04em;
+    color: var(--ink-light);
+  }
+
+  /* ─── CASE STUDIES ─── */
+  #case-studies { background: var(--white); }
+  .cases-grid { display: flex; flex-direction: column; gap: 5rem; margin-top: 3.5rem; }
+  .case-card {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; align-items: start;
+    padding-bottom: 5rem; border-bottom: 1px solid var(--border);
+  }
+  .case-card:last-child { border-bottom: none; padding-bottom: 0; }
+  .case-card.reverse { direction: rtl; }
+  .case-card.reverse > * { direction: ltr; }
+  .case-left {}
+  .case-industry {
+    font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 0.75rem; display: block;
+  }
+  .case-title {
+    font-family: 'Instrument Serif', serif;
+    font-size: 2rem; font-weight: 400; margin-bottom: 1rem; line-height: 1.2;
+  }
+  .case-body { font-size: 0.92rem; line-height: 1.8; color: var(--ink-light); margin-bottom: 1.5rem; }
+  .case-challenge { margin-bottom: 1rem; }
+  .case-challenge strong {
+    font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--ink); display: block; margin-bottom: 0.4rem;
+  }
+  .case-challenge p { font-size: 0.9rem; color: var(--ink-light); line-height: 1.7; }
+  .case-right {}
+  .case-metrics {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1px; background: var(--border);
+    border: 1px solid var(--border); border-radius: 4px; overflow: hidden;
+    margin-bottom: 1.5rem;
+  }
+  .case-metric {
+    background: var(--cream); padding: 1.5rem;
+    text-align: center;
+  }
+  .case-metric-val {
+    font-family: 'Instrument Serif', serif;
+    font-size: 2rem; font-weight: 600; color: var(--accent);
+    display: block; line-height: 1;
+  }
+  .case-metric-label {
+    font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--ink-light); margin-top: 0.35rem; display: block;
+  }
+  .case-solution h5 {
+    font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--ink); margin-bottom: 0.75rem;
+  }
+  .case-solution ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+  .case-solution li {
+    font-size: 0.88rem; color: var(--ink-light); line-height: 1.6;
+    padding-left: 1rem; position: relative;
+  }
+  .case-solution li::before {
+    content: '→';
+    position: absolute; left: 0; color: var(--accent);
+    font-size: 0.75rem;
+  }
+
+  /* ─── RESULTS STRIP ─── */
+  #results {
+    background: var(--ink); color: var(--cream);
+    padding: 5rem 5vw;
+    text-align: center;
+  }
+  .results-label {
+    font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--accent-light); margin-bottom: 2rem; display: block;
+  }
+  .results-heading {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    font-weight: 300; max-width: 560px; margin: 0 auto 3.5rem;
+    line-height: 1.3;
+  }
+  .results-nums {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 2px; background: rgba(255,255,255,0.08); max-width: 900px; margin: 0 auto;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  .result-cell {
+    background: var(--ink); padding: 2.5rem 1rem;
+  }
+  .result-num {
+    font-family: 'Instrument Serif', serif;
+    font-size: 3rem; font-weight: 600; color: var(--accent-light);
+    display: block; line-height: 1;
+  }
+  .result-desc {
+    font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase;
+    color: rgba(247,243,238,0.55); margin-top: 0.5rem; display: block;
+    line-height: 1.5;
+  }
+
+  /* ─── TESTIMONIALS ─── */
+  #testimonials { background: var(--cream); }
+  .testi-grid {
+    display: grid; grid-template-columns: 1fr 1fr 1fr;
+    gap: 1.5rem; margin-top: 3.5rem;
+  }
+  .testi-card {
+    background: var(--white); border: 1px solid var(--border);
+    padding: 2rem; border-radius: 4px;
+    display: flex; flex-direction: column; gap: 1.25rem;
+  }
+  .testi-quote {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1.05rem; font-style: italic; line-height: 1.7;
+    color: var(--ink);
+  }
+  .testi-mark {
+    font-family: 'Instrument Serif', serif;
+    font-size: 3rem; line-height: 0.5; color: var(--accent-light);
+    display: block; margin-bottom: 0.5rem;
+  }
+  .testi-author { margin-top: auto; }
+  .testi-author strong { font-size: 0.85rem; display: block; color: var(--ink); }
+  .testi-author span { font-size: 0.78rem; color: var(--accent); }
+  .testi-stars { color: var(--accent-light); font-size: 0.8rem; letter-spacing: 0.1em; }
+
+  /* ─── CONTACT ─── */
+  #contact { background: var(--white); }
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 5rem; align-items: start; margin-top: 3.5rem;
+  }
+  .contact-info { display: flex; flex-direction: column; gap: 2rem; }
+  .contact-line {
+    display: flex; align-items: flex-start; gap: 1rem;
+    padding-bottom: 1.5rem; border-bottom: 1px solid var(--border);
+  }
+  .contact-icon {
+    width: 40px; height: 40px;
+    background: var(--cream-dark); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; flex-shrink: 0;
+  }
+  .contact-line h5 { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.25rem; }
+  .contact-line p { font-size: 0.95rem; color: var(--ink); }
+  .contact-form { display: flex; flex-direction: column; gap: 1.25rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-group label { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-light); }
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    background: var(--cream); border: 1px solid var(--border);
+    padding: 0.85rem 1rem; font-family: 'Geist', sans-serif;
+    font-size: 0.9rem; color: var(--ink); border-radius: 2px;
+    outline: none; transition: border-color 0.2s;
+    appearance: none;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus { border-color: var(--accent); }
+  .form-group textarea { resize: vertical; min-height: 120px; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--ink); color: var(--cream);
+    padding: 3rem 5vw;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-logo {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1.2rem; color: var(--cream);
+  }
+  .footer-copy { font-size: 0.78rem; color: rgba(247,243,238,0.45); }
+  .footer-links { display: flex; gap: 1.5rem; }
+  .footer-links a { font-size: 0.78rem; color: rgba(247,243,238,0.55); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--accent-light); }
+
+  /* ─── ANIMATIONS ─── */
+  .fade-up {
+    opacity: 1; transform: translateY(0);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    #hero { grid-template-columns: 1fr; }
+    .hero-right { align-items: center; }
+    .hero-photo-wrap { width: 70vw; }
+    .hero-stats { width: 70vw; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    .case-card, .case-card.reverse { grid-template-columns: 1fr; direction: ltr; gap: 2rem; }
+    .testi-grid { grid-template-columns: 1fr; }
+    .results-nums { grid-template-columns: repeat(2, 1fr); }
+    .nav-links { display: none; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .services-grid { grid-template-columns: 1fr; }
+    .hero-stats { flex-direction: column; gap: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">Shobhana Kirti</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#case-studies">Work</a></li>
+    <li><a href="#testimonials">Testimonials</a></li>
+    <li><a href="#contact" class="nav-cta">Let's Talk</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left fade-up">
+    <span class="hero-tag">Performance Marketer · Growth Strategist</span>
+    <h1 class="hero-name">
+      Hi, I'm<br>
+      <em>Shobhana</em><br>
+      Kirti.
+    </h1>
+    <p class="hero-desc">
+      I help brands grow through data-driven Meta Ads, storytelling-first content, and ROI-focused campaigns that turn awareness into real revenue.
+    </p>
+    <div class="hero-btns">
+      <a href="#case-studies" class="btn-primary">View My Work</a>
+      <a href="#contact" class="btn-outline">Get In Touch</a>
+    </div>
+  </div>
+
+  <div class="hero-right fade-up" style="transition-delay:0.2s">
+    <!-- Using a placeholder gradient as the PDF photo cannot be embedded as a standalone URL -->
+    <div class="hero-photo-wrap">
+      <img src="data:image/jpeg;base64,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" alt="Shobhana Kirti" class="hero-photo">
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="hero-stat-num">20+</span>
+        <span class="hero-stat-label">Brands Scaled</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">6×</span>
+        <span class="hero-stat-label">Best ROAS</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">28M+</span>
+        <span class="hero-stat-label">People Reached</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="fade-up">
+    <span class="section-tag">About Me</span>
+    <h2 class="section-title">A marketer who builds<br>brands from the ground up.</h2>
+  </div>
+  <div class="about-grid fade-up">
+    <div class="about-text">
+      <p>
+        I'm a Performance Marketer & Growth Strategist who helps brands strengthen their digital presence through creative content and data-driven paid campaigns.
+      </p>
+      <p>
+        I've worked with brands across wellness & fitness, hospitality, luxury apparel, jewelry, real estate, coaching, and e-commerce — helping them boost visibility, scale operations, and increase sales.
+      </p>
+      <p>
+        I combine organic and paid marketing (Meta Ads, Instagram, Facebook, Google Ads) to create impactful content and ROI-focused campaigns that drive engagement and conversions.
+      </p>
+      <p>
+        My approach is built on storytelling, strategy, and long-term partnerships — ensuring every marketing effort is intentional and aligned with brand goals. In most cases, I handle the entire process end-to-end: from audit and competitor analysis to audience building, creative ideation, campaign setup, and structured scaling.
+      </p>
+      <p style="margin-top:1.5rem;">
+        <strong style="font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink);">Tools:</strong><br>
+        <span style="color:var(--accent);">Meta Ads Manager · Canva · SEMrush · Buffer · Notion · WordPress · Aisensy · ManyChat · HubSpot · LinkedIn Navigator · Microsoft Suite</span>
+      </p>
+    </div>
+    <div class="about-right">
+      <h4 style="font-family:'Instrument Serif', serif;font-size:1.3rem;font-weight:500;margin-bottom:1rem;">Education & Experience</h4>
+      <div class="exp-item">
+        <div class="exp-year">2023 →</div>
+        <div class="exp-content">
+          <h4>Advanced Certificate — Digital Marketing & Communications</h4>
+          <p>MICA (in association with upGrad) · 26-week intensive program</p>
+        </div>
+      </div>
+      <div class="exp-item">
+        <div class="exp-year">2016–18</div>
+        <div class="exp-content">
+          <h4>MBA</h4>
+          <p>United World School of Business, Ahmedabad</p>
+        </div>
+      </div>
+      <div class="exp-item">
+        <div class="exp-year">2012–15</div>
+        <div class="exp-content">
+          <h4>B.Com</h4>
+          <p>Calcutta University</p>
+        </div>
+      </div>
+      <div class="exp-item">
+        <div class="exp-year">Work</div>
+        <div class="exp-content">
+          <h4>Social Media Marketer</h4>
+          <p>Crafted content, optimised reach, ran paid ads, boosted audience engagement across 20+ brands.</p>
+        </div>
+      </div>
+      <div class="exp-item">
+        <div class="exp-year">Work</div>
+        <div class="exp-content">
+          <h4>Sales & Marketing</h4>
+          <p>Managed the full sales funnel from lead generation to client conversion and communication.</p>
+        </div>
+      </div>
+      <div class="exp-item">
+        <div class="exp-year">Work</div>
+        <div class="exp-content">
+          <h4>Consulting</h4>
+          <p>Advised clients by understanding their needs, building strong relationships, and offering strategic guidance.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="fade-up">
+    <span class="section-tag">What I Do</span>
+    <h2 class="section-title">Services built for<br>measurable growth.</h2>
+  </div>
+  <div class="services-grid fade-up">
+    <div class="service-card">
+      <span class="svc-num">01</span>
+      <h3 class="svc-title">Meta Ads & Performance Marketing</h3>
+      <p class="svc-body">Running targeted ads and sponsored posts on Facebook & Instagram — from campaign setup and audience segmentation to creative testing, scaling, and ROAS optimisation.</p>
+    </div>
+    <div class="service-card">
+      <span class="svc-num">02</span>
+      <h3 class="svc-title">Social Media Strategy & Audit</h3>
+      <p class="svc-body">Conducting thorough audits of social handles and marketing performance to identify gaps, benchmark against competitors, and craft a roadmap that drives growth and ROI.</p>
+    </div>
+    <div class="service-card">
+      <span class="svc-num">03</span>
+      <h3 class="svc-title">Content Creation</h3>
+      <p class="svc-body">Marketing your brand with visually engaging graphics, reels, and compelling presentations. Maintaining brand consistency while integrating trending hooks, hashtags, and engagement triggers.</p>
+    </div>
+    <div class="service-card">
+      <span class="svc-num">04</span>
+      <h3 class="svc-title">Copywriting & Ad Copy</h3>
+      <p class="svc-body">Crafting clear, compelling copy that drives action — from social media captions and ad creatives to landing pages and brand messaging that converts.</p>
+    </div>
+    <div class="service-card">
+      <span class="svc-num">05</span>
+      <h3 class="svc-title">Influencer Collaborations</h3>
+      <p class="svc-body">Identifying and managing influencer partnerships that build authentic brand visibility. Brands I've managed have generated millions of views through structured influencer campaigns.</p>
+    </div>
+    <div class="service-card">
+      <span class="svc-num">06</span>
+      <h3 class="svc-title">Community Management</h3>
+      <p class="svc-body">Connecting and engaging with your community to help promote your product, service, or cause. Building brand loyalty through consistent and authentic audience interaction.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BRANDS MARQUEE -->
+<section id="brands">
+  <p class="brands-title">Brands I've Worked With</p>
+  <div class="brands-track-wrap">
+    <div class="brands-track">
+      <!-- First set -->
+      <span class="brand-pill">Unacademy</span>
+      <span class="brand-pill">Araya Bagh</span>
+      <span class="brand-pill">Bigguys India</span>
+      <span class="brand-pill">Stellar Carats</span>
+      <span class="brand-pill">Grey Falcon</span>
+      <span class="brand-pill">ShreeHive</span>
+      <span class="brand-pill">Vishuddhii</span>
+      <span class="brand-pill">Five Elements Centre</span>
+      <span class="brand-pill">German Application Center</span>
+      <span class="brand-pill">Dronaa International</span>
+      <span class="brand-pill">OM Poshak</span>
+      <span class="brand-pill">Midori</span>
+      <span class="brand-pill">Curricore</span>
+      <span class="brand-pill">Bombay Borough</span>
+      <span class="brand-pill">Infinite Physio</span>
+      <span class="brand-pill">The Palace Halls</span>
+      <span class="brand-pill">Brij</span>
+      <span class="brand-pill">Software Verdict</span>
+      <span class="brand-pill">Dovelp</span>
+      <!-- Duplicate for seamless scroll -->
+      <span class="brand-pill">Unacademy</span>
+      <span class="brand-pill">Araya Bagh</span>
+      <span class="brand-pill">Bigguys India</span>
+      <span class="brand-pill">Stellar Carats</span>
+      <span class="brand-pill">Grey Falcon</span>
+      <span class="brand-pill">ShreeHive</span>
+      <span class="brand-pill">Vishuddhii</span>
+      <span class="brand-pill">Five Elements Centre</span>
+      <span class="brand-pill">German Application Center</span>
+      <span class="brand-pill">Dronaa International</span>
+      <span class="brand-pill">OM Poshak</span>
+      <span class="brand-pill">Midori</span>
+      <span class="brand-pill">Curricore</span>
+      <span class="brand-pill">Bombay Borough</span>
+      <span class="brand-pill">Infinite Physio</span>
+      <span class="brand-pill">The Palace Halls</span>
+      <span class="brand-pill">Brij</span>
+      <span class="brand-pill">Software Verdict</span>
+      <span class="brand-pill">Dovelp</span>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- CASE STUDIES -->
+<section id="case-studies">
+  <div class="fade-up">
+    <span class="section-tag">Case Studies</span>
+    <h2 class="section-title">Real campaigns,<br>real results.</h2>
+  </div>
+
+  <div class="cases-grid">
+
+    <!-- Case 1: Ayurveda/Wellness -->
+    <div class="case-card fade-up">
+      <div class="case-left">
+        <span class="case-industry">Health & Wellness · Ayurvedic Services</span>
+        <h3 class="case-title">6× ROAS in 25 Days for an Ayurvedic Wellness Brand</h3>
+        <div class="case-challenge">
+          <strong>The Challenge</strong>
+          <p>The client was facing challenges in obtaining leads of both high quality and affordability. Despite significant investment in advertising, performance remained below average.</p>
+        </div>
+        <div class="case-challenge" style="margin-top:1rem;">
+          <strong>The Approach</strong>
+          <p>Conducted a comprehensive website and performance marketing audit. Revised target audiences to focus on Health Seekers, HNIs with pain, yoga practitioners, and sound healing seekers. Discovered that static posts and testimonial videos yielded the best results.</p>
+        </div>
+      </div>
+      <div class="case-right">
+        <div class="case-metrics">
+          <div class="case-metric">
+            <span class="case-metric-val">6.27×</span>
+            <span class="case-metric-label">ROAS</span>
+          </div>
+          <div class="case-metric">
+            <span class="case-metric-val">₹1.8L</span>
+            <span class="case-metric-label">Revenue in April</span>
+          </div>
+          <div class="case-metric">
+            <span class="case-metric-val">500K+</span>
+            <span class="case-metric-label">People Reached</span>
+          </div>
+          <div class="case-metric">
+            <span class="case-metric-val">2.07%</span>
+            <span class="case-metric-label">Best CTR</span>
+          </div>
+        </div>
+        <div class="case-solution">
+          <h5>Key Strategies</h5>
+          <ul>
+            <li>Testimonial video ads as primary creative format (2.07% CTR)</li>
+            <li>Free consultation hook with limited-slot urgency</li>
+            <li>Custom audience targeting: HNIs, yoga practitioners, sound healing seekers</li>
+            <li>Comprehensive website UX + CTA audit before launch</li>
+            <li>₹750 complimentary healing offer embedded in ad copy</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Case 2: Hospitality / Events -->
+    <div class="case-card reverse fade-up">
+      <div class="case-left">
+        <span class="case-industry">Hospitality · Event Venue</span>
+        <h3 class="case-title">116% of Target Leads for a Luxury Event Space</h3>
+        <div class="case-challenge">
+          <strong>The Challenge</strong>
+          <p>The client was facing challenges in generating high-quality leads through form submissions for weddings, corporate events, and celebrations.</p>
+        </div>
+        <div class="case-challenge" style="margin-top:1rem;">
+          <strong>The Approach</strong>
+          <p>Audited current marketing strategies and conducted competitor research. Prioritised video format ads and expanded targeting toward luxury-focused interests. Improved lead quality with conditional forms filtering by event category, type, and guest count.</p>
+        </div>
+      </div>
+      <div class="case-right">
+        <div class="case-metrics">
+          <div class="case-metric">
+            <span class="case-metric-val">290+</span>
+            <span class="case-metric-label">Leads in February</span>
+          </div>
+          <div class="case-metric">
+            <span class="case-metric-val">116%</span>
+            <span class="case-metric-label">Target Achieved</span>
+          </div>
+          <div class="case-metric">
+            <span class="case-metric-val">106K</span>
+            <span class="case-metric-label">Total Reach</span>
+          </div>
+          <div class="case-metric">
+            <span class="case-metric-val">₹35.6K</span>
+            <span class="case-metric-label">Total Spend</span>
+          </div>
+        </div>
+        <div class="case-solution">
+          <h5>Key Strategies</h5>
+          <ul>
+            <li>Luxury-focused interest targeting expanded audience quality</li>
+            <li>Conditional lead forms: Event Category, Type, Guests, Date</li>
+            <li>Thematic video reels (the "pink event" series) boosted brand recall</li>
+            <li>Carousel + Video identified as top-performing formats</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Case 3: Luxury Jewellery -->
+    <div class="case-card fade-up">
+      <div class="case-left">
+        <span class="case-industry">Luxury Jewellery · Lab-Grown Diamonds</span>
+        <h3 class="case-title">₹40+ Lakhs in Business for a Lab-Grown Diamond Brand</h3>
+        <div class="case-challenge">
+          <strong>The Challenge</strong>
+          <p>The client was facing challenges in generating leads through paid advertising and was struggling with lead quality and inefficient ad structures in a competitive luxury market.</p>
+        </div>
+        <div class="case-challenge" style="margin-top:1rem;">
+          <strong>The Approach</strong>
+          <p>Audited past ads and identified loopholes in the previous ad structure. Refined targeting toward the luxury jewellery segment. Tested 3–4 audience sets with 3–4 creatives, found the winning combination, and scaled it with variations.</p>
+        </div>
+      </div>
+      <div class="case-right">
+        <div class="case-metrics">
+          <div class="case-metric">
+            <span class="case-metric-val">₹40L+</span>
+            <span class="case-metric-label">Business Generated</span>
+          </div>
+          <div class="case-metric">
+            <span class="case-metric-val">₹8L</span>
+            <span class="case-metric-label">Sales in 1 Week</span>
+          </div>
+          <div class="case-metric">
+            <span class="case-metric-val">3,433</span>
+            <span class="case-metric-label">Followers Built</span>
+          </div>
+          <div class="case-metric">
+            <span class="case-metric-val">Nov</span>
+            <span class="case-metric-label">Peak Sales Month</span>
+          </div>
+        </div>
+        <div class="case-solution">
+          <h5>Key Strategies</h5>
+          <ul>
+            <li>Targeted luxury jewellery buyers — HNIs and gifting occasions</li>
+            <li>Messaging-focused campaigns driving DM-based sales conversations</li>
+            <li>A/B tested 3–4 audience + creative combos before scaling</li>
+            <li>Scaled winning combination with creative variations</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Case 4: Education -->
+    <div class="case-card reverse fade-up">
+      <div class="case-left">
+        <span class="case-industry">Education · Study Abroad (Germany / Europe)</span>
+        <h3 class="case-title">3.78% CTR & 58% Lead Inflow Increase for Education Brands</h3>
+        <div class="case-challenge">
+          <strong>The Challenge</strong>
+          <p>Study-abroad brands (German Application Center, Dronaa International) needed cost-efficient, high-intent leads for Germany public universities, nursing, Ausbildung, and language programs from key Indian cities.</p>
+        </div>
+        <div class="case-challenge" style="margin-top:1rem;">
+          <strong>The Approach</strong>
+          <p>7-day campaign refinement cycle: launched with core targeting, added interest/location layers, shifted to behavioural and lookalike audiences, optimised by age band and city, tested creatives highlighting program, budget, and intake details.</p>
+        </div>
+      </div>
+      <div class="case-right">
+        <div class="case-metrics">
+          <div class="case-metric">
+            <span class="case-metric-val">3.78%</span>
+            <span class="case-metric-label">Final CTR</span>
+          </div>
+          <div class="case-metric">
+            <span class="case-metric-val">58%</span>
+            <span class="case-metric-label">Lead Inflow Increase</span>
+          </div>
+          <div class="case-metric">
+            <span class="case-metric-val">100%</span>
+            <span class="case-metric-label">Reach Increase</span>
+          </div>
+          <div class="case-metric">
+            <span class="case-metric-val">3.1M+</span>
+            <span class="case-metric-label">Total Reach</span>
+          </div>
+        </div>
+        <div class="case-solution">
+          <h5>Key Strategies</h5>
+          <ul>
+            <li>Structured 7-day campaign optimisation playbook</li>
+            <li>Behavioural, custom & lookalike audiences from site visitors</li>
+            <li>Creatives highlighting program, budget, and intake window</li>
+            <li>Age band + city prioritisation for CPL and call-pickup rate</li>
+            <li>2,954 leads for GAC Australia at ₹18.48/lead</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Case 5: Fast Food / Awareness -->
+    <div class="case-card fade-up">
+      <div class="case-left">
+        <span class="case-industry">Food & Beverage · Fast Food Brand</span>
+        <h3 class="case-title">28.4 Million Reached for a Fast-Food Brand on ₹2.72L</h3>
+        <div class="case-challenge">
+          <strong>The Challenge</strong>
+          <p>A growing fast-food brand needed to build strong brand awareness and establish a solid market presence through paid campaigns — efficiently and at scale.</p>
+        </div>
+        <div class="case-challenge" style="margin-top:1rem;">
+          <strong>The Approach</strong>
+          <p>Ran a structured awareness campaign with 117 optimised reach campaigns. Built visibility-first, then shifted to conversion. Brand now operates 10+ outlets across India. Campaigns generated 1.4M–4.2M views per creative.</p>
+        </div>
+      </div>
+      <div class="case-right">
+        <div class="case-metrics">
+          <div class="case-metric">
+            <span class="case-metric-val">28.4M</span>
+            <span class="case-metric-label">People Reached</span>
+          </div>
+          <div class="case-metric">
+            <span class="case-metric-val">₹2.72</span>
+            <span class="case-metric-label">Cost Per Result</span>
+          </div>
+          <div class="case-metric">
+            <span class="case-metric-val">4.2M</span>
+            <span class="case-metric-label">Views (Top Creative)</span>
+          </div>
+          <div class="case-metric">
+            <span class="case-metric-val">10+</span>
+            <span class="case-metric-label">Outlets Today</span>
+          </div>
+        </div>
+        <div class="case-solution">
+          <h5>Key Strategies</h5>
+          <ul>
+            <li>117 optimised reach campaigns across the account</li>
+            <li>Visibility-first approach before shifting to conversions</li>
+            <li>Multiple viral creatives (1.4M, 1.4M, 4.2M views)</li>
+            <li>Influencer collaborations amplified organic reach</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- RESULTS STRIP -->
+<section id="results">
+  <span class="results-label">By The Numbers</span>
+  <h2 class="results-heading">Campaigns that move the needle — backed by real data.</h2>
+  <div class="results-nums fade-up">
+    <div class="result-cell">
+      <span class="result-num">28M+</span>
+      <span class="result-desc">People reached<br>across campaigns</span>
+    </div>
+    <div class="result-cell">
+      <span class="result-num">₹40L+</span>
+      <span class="result-desc">Business generated<br>for one jewellery brand</span>
+    </div>
+    <div class="result-cell">
+      <span class="result-num">116%</span>
+      <span class="result-desc">Target leads exceeded<br>for a hospitality brand</span>
+    </div>
+    <div class="result-cell">
+      <span class="result-num">6×</span>
+      <span class="result-desc">ROAS achieved<br>for a wellness brand</span>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="fade-up">
+    <span class="section-tag">Testimonials</span>
+    <h2 class="section-title">What clients say<br>about working with me.</h2>
+  </div>
+  <div class="testi-grid fade-up">
+    <div class="testi-card">
+      <div>
+        <span class="testi-mark">"</span>
+        <p class="testi-quote">Shobhana understood our brand deeply and built a Meta strategy that actually worked. The ROAS improvement in just one month was remarkable — she doesn't just run ads, she builds systems.</p>
+      </div>
+      <div class="testi-author">
+        <div class="testi-stars">★★★★★</div>
+        <strong>Wellness Brand Founder</strong>
+        <span>Health & Wellness Sector</span>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div>
+        <span class="testi-mark">"</span>
+        <p class="testi-quote">We exceeded our lead target by 116% in February. Shobhana's ability to improve lead quality while simultaneously increasing volume is what sets her apart from other marketers we've worked with.</p>
+      </div>
+      <div class="testi-author">
+        <div class="testi-stars">★★★★★</div>
+        <strong>Hospitality Brand Director</strong>
+        <span>Event & Venue Sector</span>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div>
+        <span class="testi-mark">"</span>
+        <p class="testi-quote">The audit she conducted exposed gaps we hadn't noticed in years. After implementing her recommendations, our cost per lead dropped significantly and our campaign reach doubled within a week.</p>
+      </div>
+      <div class="testi-author">
+        <div class="testi-stars">★★★★★</div>
+        <strong>Education Brand Manager</strong>
+        <span>Study Abroad Sector</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="fade-up">
+    <span class="section-tag">Get In Touch</span>
+    <h2 class="section-title">Let's grow your<br>brand together.</h2>
+    <p class="section-body">Whether you're a startup building from scratch or an established brand looking to scale — I'd love to hear about your goals.</p>
+  </div>
+  <div class="contact-grid fade-up">
+    <div class="contact-info">
+      <div class="contact-line">
+        <div class="contact-icon">✉</div>
+        <div>
+          <h5>Email</h5>
+          <p><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="91e2f9fef3f9f0fff0a0a7e4e6e2f3d1f6fcf0f8fdbff2fefc">[email&#160;protected]</a></p>
+        </div>
+      </div>
+      <div class="contact-line">
+        <div class="contact-icon">📞</div>
+        <div>
+          <h5>Phone</h5>
+          <p>+91 9265696315</p>
+        </div>
+      </div>
+      <div class="contact-line">
+        <div class="contact-icon">📍</div>
+        <div>
+          <h5>Location</h5>
+          <p>Delhi, India</p>
+        </div>
+      </div>
+      <div style="padding: 1.5rem; background: var(--cream-dark); border-radius: 4px;">
+        <p style="font-family:'Instrument Serif', serif;font-size:1.2rem;font-style:italic;line-height:1.6;color:var(--ink);">"My dream clients are finding me every day."</p>
+      </div>
+    </div>
+    <div class="contact-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" placeholder="Jane Smith">
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="jane@company.com">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>What do you need help with?</label>
+        <select>
+          <option value="">Select a service…</option>
+          <option>Meta Ads & Performance Marketing</option>
+          <option>Social Media Strategy & Audit</option>
+          <option>Content Creation</option>
+          <option>Influencer Collaborations</option>
+          <option>Full-Funnel Growth Strategy</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Tell me about your brand & goals</label>
+        <textarea placeholder="Share some context — your industry, current challenges, and what success looks like for you…"></textarea>
+      </div>
+      <button type="submit" class="btn-primary" style="width:fit-content;cursor:pointer;border:none;font-family:'Geist', sans-serif;">Send Message →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Shobhana Kirti</div>
+  <span class="footer-copy">© 2025 Shobhana Kirti. All rights reserved.</span>
+  <div class="footer-links">
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#case-studies">Work</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+<script>
+  // Fade-up on scroll
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+
+  // Smooth nav highlight
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) current = s.getAttribute('id');
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === `#${current}` ? 'var(--accent)' : '';
+    });
+  });
+
+  // Counter animation on results
+  const counters = document.querySelectorAll('.result-num');
+  const counterObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { thresho
